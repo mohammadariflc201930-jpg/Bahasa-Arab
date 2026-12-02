@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Media Pembelajaran Interaktif: 'Adad Ma'dud (1 - 1000) | Kelas XI SMA</title>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --secondary: #f59e0b;
+      --bg: #f0fdfa;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 50px;
+    }
+
+    .arabic {
+      font-family: 'Amiri', serif;
+      font-size: 1.6rem;
+      direction: rtl;
+      display: inline-block;
+      color: var(--primary-dark);
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary), #0d9488);
+      color: white;
+      padding: 28px 20px;
+      text-align: center;
+      border-bottom-left-radius: 28px;
+      border-bottom-right-radius: 28px;
+      box-shadow: 0 10px 25px rgba(15, 118, 110, 0.2);
+    }
+
+    header h1 { font-size: 1.6rem; font-weight: 800; margin-bottom: 6px; }
+    header p { font-size: 0.95rem; opacity: 0.92; max-width: 650px; margin: 0 auto; }
+
+    .badge-cp {
+      display: inline-block;
+      background: rgba(255,255,255,0.2);
+      padding: 5px 14px;
+      border-radius: 99px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    /* Navigasi Tab Responsif */
+    .nav-tabs {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: -20px auto 24px;
+      padding: 0 16px;
+      max-width: 900px;
+    }
+
+    .tab-btn {
+      background: var(--card);
+      border: 2px solid transparent;
+      color: var(--text);
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+      transition: all 0.2s;
+    }
+
+    .tab-btn.active {
+      background: var(--secondary);
+      color: #fff;
+      transform: translateY(-2px);
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    .section { display: none; animation: fadeIn 0.3s ease; }
+    .section.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 22px;
+      margin-bottom: 18px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+      border: 1px solid #e2e8f0;
+    }
+
+    .card h2 {
+      font-size: 1.25rem;
+      color: var(--primary-dark);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Grid Materi */
+    .rule-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+
+    .rule-box {
+      background: #f8fafc;
+      border-left: 5px solid var(--primary);
+      padding: 14px;
+      border-radius: 12px;
+    }
+
+    .rule-box h3 { font-size: 1rem; color: var(--primary); margin-bottom: 6px; }
+    .rule-box p { font-size: 0.88rem; color: var(--muted); margin-bottom: 8px; }
+
+    .example-pill {
+      background: #ecfdf5;
+      padding: 8px 12px;
+      border-radius: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 6px;
+    }
+
+    .audio-btn {
+      background: var(--primary);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+    .audio-btn:hover { background: var(--primary-dark); }
+
+    /* Konverter Interaktif 1-1000 */
+    .converter-box {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-top: 10px;
+    }
+
+    input[type="number"], input[type="text"], select {
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 2px solid #cbd5e1;
+      font-size: 1rem;
+      font-family: inherit;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 11px 20px;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .btn-primary:hover { background: var(--primary-dark); }
+
+    .btn-google {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #2563eb;
+      color: white;
+      text-decoration: none;
+      padding: 11px 18px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-top: 8px;
+      margin-right: 8px;
+    }
+
+    /* Video Responsif */
+    .video-wrapper {
+      position: relative;
+      padding-bottom: 56.25%;
+      height: 0;
+      overflow: hidden;
+      border-radius: 12px;
+      background: #000;
+    }
+    .video-wrapper iframe {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      border: 0;
+    }
+
+    /* Game Area */
+    .game-status {
+      display: flex;
+      justify-content: space-between;
+      background: #fef3c7;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .game-question {
+      text-align: center;
+      padding: 20px;
+      background: #f8fafc;
+      border-radius: 14px;
+      margin-bottom: 16px;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .option-btn {
+      background: white;
+      border: 2px solid #cbd5e1;
+      padding: 14px;
+      border-radius: 12px;
+      font-size: 1.05rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .option-btn:hover { border-color: var(--primary); background: #f0fdfa; }
+
+    /* Kuis Form */
+    .quiz-item {
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 16px;
+      margin-bottom: 16px;
+    }
+    .quiz-item label {
+      display: block;
+      padding: 8px 12px;
+      margin-top: 6px;
+      background: #f8fafc;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .quiz-item label:hover { background: #e2e8f0; }
+
+    @media (max-width: 600px) {
+      .options-grid { grid-template-columns: 1fr; }
+      header h1 { font-size: 1.35rem; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="badge-cp">Bahasa Arab Kelas XI SMA • Fase F</div>
+  <h1>الْعَدَدُ وَالْمَعْدُوْدُ ('Adad Ma'dud 1 - 1000)</h1>
+  <p>Capaian Pembelajaran: Peserta didik mampu memahami, menganalisis kaidah, dan menerapkan bilangan Arab 1–1000 sesuai jenis kata benda.</p>
+</header>
+
+<nav class="nav-tabs">
+  <button class="tab-btn active" onclick="openTab('materi', this)">📚 Materi & Simulator</button>
+  <button class="tab-btn" onclick="openTab('video', this)">🎬 Video Penjelasan</button>
+  <button class="tab-btn" onclick="openTab('game', this)">🎮 Mini Game</button>
+  <button class="tab-btn" onclick="openTab('kuis', this)">📝 Kuis & Google Link</button>
+</nav>
+
+<div class="container">
+
+  <!-- TAB 1: MATERI & SIMULATOR -->
+  <section id="materi" class="section active">
+    <div class="card">
+      <h2>🔍 Simulator Konversi Bilangan (1 - 1000)</h2>
+      <p style="font-size:0.9rem; color:var(--muted);">Ketik angka 1 sampai 1000 dan pilih jenis kata bendanya untuk melihat bentuk <i>'Adad Ma'dud</i> yang benar:</p>
+      <div class="converter-box">
+        <input type="number" id="numInput" min="1" max="1000" value="15" placeholder="1 - 1000">
+        <select id="genderInput">
+          <option value="m">Mudzakkar (طَالِبٌ - Siswa Laki-laki)</option>
+          <option value="f">Muannats (طَالِبَةٌ - Siswi Perempuan)</option>
+        </select>
+        <button class="btn-primary" onclick="generateAdad()">Tampilkan Hasil</button>
+      </div>
+      <div id="simResult" style="margin-top:16px; padding:16px; background:#ecfdf5; border-radius:12px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <div>
+          <span style="font-size:0.85rem; color:var(--muted); display:block;">Hasil Susunan:</span>
+          <span id="simArabic" class="arabic" style="font-size:2rem; font-weight:700;">خَمْسَةَ عَشَرَ طَالِبًا</span>
+          <div id="simRuleNote" style="font-size:0.85rem; color:var(--primary-dark); margin-top:4px;">Kaidah 13-19: Satuan berlawanan jenis, puluhan sama, ma'dud mufrad manshub.</div>
+        </div>
+        <button class="audio-btn" onclick="speakArabic(document.getElementById('simArabic').innerText)">🔊 Dengarkan</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>📖 Peta Kaidah 'Adad Ma'dud (1 - 1000)</h2>
+      <div class="rule-grid">
+        <div class="rule-box">
+          <h3>1. Bilangan 1 & 2 (المطابقة)</h3>
+          <p>Bilangan mengikuti jenis kelamin kata benda (Sifat-Maushuf) dan diletakkan setelah benda.</p>
+          <div class="example-pill">
+            <span class="arabic">كِتَابٌ وَاحِدٌ / مَجَلَّةٌ وَاحِدَةٌ</span>
+            <button class="audio-btn" onclick="speakArabic('كِتَابٌ وَاحِدٌ، مَجَلَّةٌ وَاحِدَةٌ')">🔊</button>
+          </div>
+        </div>
+
+        <div class="rule-box">
+          <h3>2. Bilangan 3 – 10 (المخالفة)</h3>
+          <p>Bilangan <b>berlawanan</b> jenis dengan bentuk tunggal benda. Ma'dud berbentuk <b>Jamak Majrur</b>.</p>
+          <div class="example-pill">
+            <span class="arabic">ثَلَاثَةُ طُلَّابٍ / ثَلَاثُ طَالِبَاتٍ</span>
+            <button class="audio-btn" onclick="speakArabic('ثَلَاثَةُ طُلَّابٍ، ثَلَاثُ طَالِبَاتٍ')">🔊</button>
+          </div>
+        </div>
+
+        <div class="rule-box">
+          <h3>3. Bilangan 11 & 12</h3>
+          <p>Kedua bagian bilangan <b>sama jenis</b> dengan benda. Ma'dud berbentuk <b>Mufrad Manshub</b>.</p>
+          <div class="example-pill">
+            <span class="arabic">أَحَدَ عَشَرَ كَوْكَبًا / إِحْدَى عَشْرَةَ سَاعَةً</span>
+            <button class="audio-btn" onclick="speakArabic('أَحَدَ عَشَرَ كَوْكَبًا')">🔊</button>
+          </div>
+        </div>
+
+        <div class="rule-box">
+          <h3>4. Bilangan 13 – 19</h3>
+          <p>Satuan <b>berlawanan</b> jenis, puluhan (عشر) <b>sama</b> jenis. Ma'dud berbentuk <b>Mufrad Manshub</b>.</p>
+          <div class="example-pill">
+            <span class="arabic">خَمْسَةَ عَشَرَ قَلَمًا / خَمْسَ عَشْرَةَ مِسْطَرَةً</span>
+            <button class="audio-btn" onclick="speakArabic('خَمْسَةَ عَشَرَ قَلَمًا')">🔊</button>
+          </div>
+        </div>
+
+        <div class="rule-box">
+          <h3>5. Puluhan (20, 30... 90)</h3>
+          <p>Bentuk tetap untuk Mudzakkar maupun Muannats. Ma'dud berbentuk <b>Mufrad Manshub</b>.</p>
+          <div class="example-pill">
+            <span class="arabic">عِشْرُوْنَ طَالِبًا / ثَلَاثُوْنَ طَالِبَةً</span>
+            <button class="audio-btn" onclick="speakArabic('عِشْرُوْنَ طَالِبًا')">🔊</button>
+          </div>
+        </div>
+
+        <div class="rule-box">
+          <h3>6. Ratusan & Seribu (100 - 1000)</h3>
+          <p>Bentuk مِائَةٌ (100) dan أَلْفٌ (1000) tetap. Ma'dud berbentuk <b>Mufrad Majrur</b>.</p>
+          <div class="example-pill">
+            <span class="arabic">مِائَةُ كِتَابٍ / أَلْفُ سَنَةٍ</span>
+            <button class="audio-btn" onclick="speakArabic('مِائَةُ كِتَابٍ، أَلْفُ سَنَةٍ')">🔊</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: VIDEO PEMBELAJARAN -->
+  <section id="video" class="section">
+    <div class="card">
+      <h2>🎬 Video Pembelajaran 'Adad Ma'dud</h2>
+      <p style="font-size:0.9rem; color:var(--muted); margin-bottom:14px;">Simak penjelasan visual kaidah 'Adad Ma'dud berikut sebelum mengerjakan tantangan game dan kuis:</p>
+      <div class="video-wrapper">
+        <!-- Ganti ID video YouTube di bawah ini jika ingin menggunakan video buatan Anda sendiri -->
+        <iframe src="https://www.youtube.com/embed/videoseries?list=PL863274115C533282" title="Video Pembelajaran Adad Madud" allowfullscreen></iframe>
+      </div>
+      <div style="margin-top:14px; background:#f8fafc; padding:12px; border-radius:10px; font-size:0.88rem;">
+        💡 <b>Tips Guru:</b> Anda dapat mengganti tautan <code>src</code> pada tag <code>&lt;iframe&gt;</code> di kode HTML dengan link video YouTube materi Anda sendiri.
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: MINI GAME -->
+  <section id="game" class="section">
+    <div class="card">
+      <h2>🎮 Tantangan Cepat: Tebak Kaidah 'Adad Ma'dud!</h2>
+      <div class="game-status">
+        <span>Skor: <strong id="gameScore">0</strong></span>
+        <span>Nyawa: <strong id="gameLives">❤️❤️❤️</strong></span>
+      </div>
+      <div id="gameArea">
+        <div class="game-question">
+          <p style="font-size:0.9rem; color:var(--muted);">Pilih terjemahan Bahasa Arab yang paling tepat:</p>
+          <h3 id="gamePrompt" style="font-size:1.3rem; margin-top:6px;">"7 Siswa Laki-laki"</h3>
+        </div>
+        <div class="options-grid" id="gameOptions"></div>
+        <p id="gameFeedback" style="text-align:center; font-weight:700; margin-top:14px;"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 4: KUIS & INTEGRASI GOOGLE -->
+  <section id="kuis" class="section">
+    <div class="card">
+      <h2>📝 Kuis Evaluasi & Rekap Nilai ke Google</h2>
+      <p style="font-size:0.9rem; color:var(--muted); margin-bottom:16px;">Lengkapi identitas Anda, kerjakan 5 soal evaluasi berikut, lalu kirim hasil nilai ke Google Spreadsheet guru.</p>
+
+      <div style="display:flex; flex-wrap:wrap; gap:10px; margin-bottom:20px;">
+        <input type="text" id="studentName" placeholder="Nama Lengkap Siswa" style="flex:1; min-width:200px;">
+        <input type="text" id="studentClass" placeholder="Kelas (Misal: XI IPA 2)" style="width:180px;">
+      </div>
+
+      <form id="quizForm">
+        <div class="quiz-item">
+          <p><strong>1. Manakah susunan yang benar untuk "5 buah pena (قَلَمٌ - mudzakkar)"?</strong></p>
+          <label><input type="radio" name="q1" value="1"> <span class="arabic">خَمْسَةُ أَقْلَامٍ</span></label>
+          <label><input type="radio" name="q1" value="0"> <span class="arabic">خَمْسُ أَقْلَامٍ</span></label>
+          <label><input type="radio" name="q1" value="0"> <span class="arabic">خَمْسَةُ قَلَمًا</span></label>
+        </div>
+
+        <div class="quiz-item">
+          <p><strong>2. Terjemahan yang tepat untuk "12 Siswi (طَالِبَةٌ - muannats)" adalah...</strong></p>
+          <label><input type="radio" name="q2" value="0"> <span class="arabic">اِثْنَا عَشَرَ طَالِبَةً</span></label>
+          <label><input type="radio" name="q2" value="1"> <span class="arabic">اِثْنَتَا عَشْرَةَ طَالِبَةً</span></label>
+          <label><input type="radio" name="q2" value="0"> <span class="arabic">اِثْنَتَا عَشَرَ طَالِبَاتٍ</span></label>
+        </div>
+
+        <div class="quiz-item">
+          <p><strong>3. Bagaimana bentuk Ma'dud untuk bilangan 100 (مِائَةٌ) dan 1000 (أَلْفٌ)?</strong></p>
+          <label><input type="radio" name="q3" value="0"> Jamak Majrur</label>
+          <label><input type="radio" name="q3" value="0"> Mufrad Manshub</label>
+          <label><input type="radio" name="q3" value="1"> Mufrad Majrur</label>
+        </div>
+
+        <div class="quiz-item">
+          <p><strong>4. Pilih penulisan Bahasa Arab yang benar untuk "17 Buku (كِتَابٌ - mudzakkar)":</strong></p>
+          <label><input type="radio" name="q4" value="1"> <span class="arabic">سَبْعَةَ عَشَرَ كِتَابًا</span></label>
+          <label><input type="radio" name="q4" value="0"> <span class="arabic">سَبْعَ عَشْرَةَ كِتَابًا</span></label>
+          <label><input type="radio" name="q4" value="0"> <span class="arabic">سَبْعَةَ عَشْرَةَ كُتُبٍ</span></label>
+        </div>
+
+        <div class="quiz-item">
+          <p><strong>5. Arti dari kalimat <span class="arabic">فِي الْمَكْتَبَةِ أَلْفُ كِتَابٍ</span> adalah...</strong></p>
+          <label><input type="radio" name="q5" value="0"> Di perpustakaan ada 100 buku</label>
+          <label><input type="radio" name="q5" value="1"> Di perpustakaan ada 1000 buku</label>
+          <label><input type="radio" name="q5" value="0"> Di perpustakaan ada 2000 buku</label>
+        </div>
+
+        <button type="button" class="btn-primary" onclick="submitQuiz()">Hitung Nilai & Simpan</button>
+      </form>
+
+      <div id="quizResultBox" style="display:none; margin-top:20px; padding:18px; background:#ecfdf5; border:2px solid var(--success); border-radius:12px;">
+        <h3 id="finalScoreText" style="color:var(--primary-dark);"></h3>
+        <p id="syncStatus" style="font-size:0.9rem; margin-top:6px;"></p>
+      </div>
+
+      <hr style="margin:22px 0; border:0; border-top:1px solid #e2e8f0;">
+
+      <h3>🔗 Tautan Integrasi Google Workspace</h3>
+      <p style="font-size:0.88rem; color:var(--muted);">Akses lembar kerja tambahan atau lihat rekap nilai kelas secara langsung:</p>
+      <!-- Ganti URL # di bawah ini dengan link Google Docs & Google Sheets Anda -->
+      <a href="https://docs.google.com" target="_blank" class="btn-google" style="background:#1d4ed8;">📄 Buka LKPD di Google Dokumen</a>
+      <a href="https://sheets.google.com" target="_blank" class="btn-google" style="background:#15803d;">📊 Buka Rekap Nilai Google Spreadsheet</a>
+    </div>
+  </section>
+
+</div>
+
+<script>
+  // 1. Navigasi Tab
+  function openTab(tabId, btn) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(tabId).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  // 2. Text-to-Speech Bahasa Arab
+  function speakArabic(text) {
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = 'ar-SA';
+      utterance.rate = 0.85;
+      window.speechSynthesis.speak(utterance);
+    } else {
+      alert('Browser Anda belum mendukung fitur suara otomatis.');
+    }
+  }
+
+  // 3. Simulator Bilangan Arab 1 - 1000
+  function generateAdad() {
+    const n = parseInt(document.getElementById('numInput').value);
+    const g = document.getElementById('genderInput').value;
+    const resEl = document.getElementById('simArabic');
+    const noteEl = document.getElementById('simRuleNote');
+
+    if (isNaN(n) || n < 1 || n > 1000) {
+      alert('Masukkan angka antara 1 sampai 1000!');
+      return;
+    }
+
+    const satuanM = ["", "وَاحِدٌ", "اِثْنَانِ", "ثَلَاثَةُ", "أَرْبَعَةُ", "خَمْسَةُ", "سِتَّةُ", "سَبْعَةُ", "ثَمَانِيَةُ", "تِسْعَةُ"];
+    const satuanF = ["", "وَاحِدَةٌ", "اِثْنَتَانِ", "ثَلَاثُ", "أَرْبَعُ", "خَمْسُ", "سِتُّ", "سَبْعُ", "ثَمَانِي", "تِسْعُ"];
+    const satuanBelasanM = ["", "أَحَدَ", "اِثْنَا", "ثَلَاثَةَ", "أَرْبَعَةَ", "خَمْسَةَ", "سِتَّةَ", "سَبْعَةَ", "ثَمَانِيَةَ", "تِسْعَةَ"];
+    const satuanBelasanF = ["", "إِحْدَى", "اِثْنَتَا", "ثَلَاثَ", "أَرْبَعَ", "خَمْسَ", "سِتَّ", "سَبْعَ", "ثَمَانِيَ", "تِسْعَ"];
+    const puluhan = ["", "عَشَرَةُ", "عِشْرُوْنَ", "ثَلَاثُوْنَ", "أَرْبَعُوْنَ", "خَمْسُوْنَ", "سِتُّوْنَ", "سَبْعُوْنَ", "ثَمَانُوْنَ", "تِسْعُوْنَ"];
+    const ratusan = ["", "مِائَةُ", "مِائَتَا", "ثَلَاثُمِائَةِ", "أَرْبَعُمِائَةِ", "خَمْسُمِائَةِ", "سِتُّمِائَةِ", "سَبْعُمِائَةِ", "ثَمَانُمِائَةِ", "تِسْعُمِائَةِ"];
+
+    const nounSingleNom = g === 'm' ? "طَالِبٌ" : "طَالِبَةٌ";
+    const nounSingleAcc = g === 'm' ? "طَالِبًا" : "طَالِبَةً";
+    const nounSingleGen = g === 'm' ? "طَالِبٍ" : "طَالِبَةٍ";
+    const nounPluralGen = g === 'm' ? "طُلَّابٍ" : "طَالِبَاتٍ";
+
+    let output = "";
+    let rule = "";
+
+    if (n === 1000) {
+      output = "أَلْفُ " + nounSingleGen;
+      rule = "Kaidah 1000: Lafadz أَلْفُ tetap untuk mudzakkar/muannats, ma'dud mufrad majrur.";
+    } else if (n === 1) {
+      output = nounSingleNom + " " + (g === 'm' ? "وَاحِدٌ" : "وَاحِدَةٌ");
+      rule = "Kaidah 1: Bilangan diletakkan setelah benda dan sesuai jenisnya.";
+    } else if (n === 2) {
+      output = (g === 'm' ? "طَالِبَانِ اِثْنَانِ" : "طَالِبَتَانِ اِثْنَتَانِ");
+      rule = "Kaidah 2: Menggunakan bentuk mutsanna (ganda) dan sesuai jenisnya.";
+    } else if (n >= 3 && n <= 10) {
+      if (n === 10) {
+        output = (g === 'm' ? "عَشَرَةُ " : "عَشْرُ ") + nounPluralGen;
+      } else {
+        output = (g === 'm' ? satuanM[n] : satuanF[n]) + " " + nounPluralGen;
+      }
+      rule = "Kaidah 3-10: Bilangan berlawanan jenis dengan benda, ma'dud jamak majrur.";
+    } else if (n >= 11 && n <= 19) {
+      const s = n % 10;
+      const belas = g === 'm' ? "عَشَرَ" : "عَشْرَةَ";
+      output = (g === 'm' ? satuanBelasanM[s] : satuanBelasanF[s]) + " " + belas + " " + nounSingleAcc;
+      rule = n <= 12
+        ? "Kaidah 11-12: Satuan & puluhan sama jenis dengan benda, ma'dud mufrad manshub."
+        : "Kaidah 13-19: Satuan berlawanan jenis, puluhan sama jenis, ma'dud mufrad manshub.";
+    } else if (n >= 20 && n <= 99) {
+      const s = n % 10;
+      const p = Math.floor(n / 10);
+      if (s === 0) {
+        output = puluhan[p] + " " + nounSingleAcc;
+        rule = "Kaidah Puluhan: Bentuk tetap, ma'dud mufrad manshub.";
+      } else {
+        const sWord = (s === 1) ? (g === 'm' ? "وَاحِدٌ" : "إِحْدَى")
+                    : (s === 2) ? (g === 'm' ? "اِثْنَانِ" : "اِثْنَتَانِ")
+                    : (g === 'm' ? satuanBelasanM[s] : satuanBelasanF[s]);
+        output = sWord + " وَ" + puluhan[p] + " " + nounSingleAcc;
+        rule = "Kaidah Ma'thuf (21-99): Satuan mengikuti aturan 1-9, dihubungkan huruf وَ, ma'dud mufrad manshub.";
+      }
+    } else {
+      // 100 - 999
+      const r = Math.floor(n / 100);
+      const sisa = n % 100;
+      if (sisa === 0) {
+        output = ratusan[r] + " " + nounSingleGen;
+        rule = "Kaidah Ratusan Murni: Bentuk ratusan tetap, ma'dud mufrad majrur.";
+      } else {
+        // Gabungkan ratusan + sisa (mengikuti hukum angka terakhir)
+        document.getElementById('numInput').value = sisa;
+        generateAdad();
+        const subResult = document.getElementById('simArabic').innerText;
+        document.getElementById('numInput').value = n;
+        output = ratusan[r].replace("ُ", "ٌ").replace("ِ", "ٍ") + " وَ" + subResult;
+        rule = "Kaidah Ratusan Majemuk: Hukum Ma'dud mengikuti angka terakhir yang disebut.";
+      }
+    }
+
+    resEl.innerText = output;
+    noteEl.innerText = rule;
+  }
+
+  // 4. Mini Game Logic
+  const gameQuestions = [
+    { q: '"7 Siswa Laki-laki"', opts: ["سَبْعَةُ طُلَّابٍ", "سَبْعُ طُلَّابٍ", "سَبْعَةُ طَالِبًا", "سَبْعُ طَالِبَاتٍ"], ans: 0 },
+    { q: '"11 Bintang (كَوْكَبٌ - mudzakkar)"', opts: ["إِحْدَى عَشْرَةَ كَوْكَبًا", "أَحَدَ عَشَرَ كَوْكَبًا", "أَحَدَ عَشْرَةَ كَوْكَبٍ", "وَاحِدٌ عَشَرَ كَوْكَبًا"], ans: 1 },
+    { q: '"9 Siswi Perempuan"', opts: ["تِسْعَةُ طَالِبَاتٍ", "تِسْعُ طَالِبَاتٍ", "تِسْعُ طَالِبَةً", "تِسْعَةُ طُلَّابٍ"], ans: 1 },
+    { q: '"100 Tahun (سَنَةٌ - muannats)"', opts: ["مِائَةُ سَنَوَاتٍ", "مِائَةُ سَنَةً", "مِائَةُ سَنَةٍ", "أَلْفُ سَنَةٍ"], ans: 2 },
+    { q: '"14 Pulpen (قَلَمٌ - mudzakkar)"', opts: ["أَرْبَعَةَ عَشَرَ قَلَمًا", "أَرْبَعَ عَشْرَةَ قَلَمًا", "أَرْبَعَةَ عَشَرَ أَقْلَامٍ", "أَرْبَعَ عَشَرَ قَلَمٍ"], ans: 0 }
+  ];
+
+  let currentQ = 0, score = 0, lives = 3;
+
+  function loadGame() {
+    const qObj = gameQuestions[currentQ % gameQuestions.length];
+    document.getElementById('gamePrompt').innerText = qObj.q;
+    const optsDiv = document.getElementById('gameOptions');
+    optsDiv.innerHTML = '';
+    qObj.opts.forEach((opt, idx) => {
+      const btn = document.createElement('button');
+      btn.className = 'option-btn arabic';
+      btn.innerText = opt;
+      btn.onclick = () => checkGame(idx === qObj.ans);
+      optsDiv.appendChild(btn);
+    });
+  }
+
+  function checkGame(isCorrect) {
+    const fb = document.getElementById('gameFeedback');
+    if (isCorrect) {
+      score += 20;
+      fb.style.color = 'var(--success)';
+      fb.innerText = '✅ Mumtaz! Jawabanmu tepat!';
+      speakArabic('مُمْتَاز');
+    } else {
+      lives--;
+      fb.style.color = 'var(--danger)';
+      fb.innerText = '❌ Kurang tepat! Perhatikan jenis mudzakkar/muannats-nya.';
+    }
+    document.getElementById('gameScore').innerText = score;
+    document.getElementById('gameLives').innerText = '❤️'.repeat(Math.max(0, lives)) || '💀 Habis';
+
+    if (lives <= 0) {
+      document.getElementById('gameArea').innerHTML = `<div style="text-align:center; padding:20px;"><h3>Game Selesai! Skor Akhir: ${score}</h3><button class="btn-primary" style="margin-top:12px;" onclick="resetGame()">Main Lagi</button></div>`;
+    } else {
+      currentQ++;
+      setTimeout(() => { fb.innerText = ''; loadGame(); }, 1100);
+    }
+  }
+
+  function resetGame() {
+    currentQ = 0; score = 0; lives = 3;
+    document.getElementById('gameScore').innerText = '0';
+    document.getElementById('gameLives').innerText = '❤️❤️❤️';
+    document.getElementById('gameArea').innerHTML = `<div class="game-question"><p style="font-size:0.9rem; color:var(--muted);">Pilih terjemahan Bahasa Arab yang paling tepat:</p><h3 id="gamePrompt" style="font-size:1.3rem; margin-top:6px;"></h3></div><div class="options-grid" id="gameOptions"></div><p id="gameFeedback" style="text-align:center; font-weight:700; margin-top:14px;"></p>`;
+    loadGame();
+  }
+
+  // 5. Submit Kuis & Kirim ke Google Spreadsheet (Opsional Web App URL)
+  const GOOGLE_APPS_SCRIPT_URL = ""; // Tempel URL Web App Google Apps Script Anda di sini
+
+  function submitQuiz() {
+    const name = document.getElementById('studentName').value.trim();
+    const kelas = document.getElementById('studentClass').value.trim();
+    if (!name || !kelas) {
+      alert('Silakan isi Nama dan Kelas terlebih dahulu!');
+      return;
+    }
+
+    let total = 0;
+    for (let i = 1; i <= 5; i++) {
+      const selected = document.querySelector(`input[name="q${i}"]:checked`);
+      if (selected) total += parseInt(selected.value) * 20;
+    }
+
+    const resBox = document.getElementById('quizResultBox');
+    const scoreText = document.getElementById('finalScoreText');
+    const syncText = document.getElementById('syncStatus');
+
+    resBox.style.display = 'block';
+    scoreText.innerText = `Nilai ${name} (${kelas}): ${total} / 100`;
+
+    if (GOOGLE_APPS_SCRIPT_URL) {
+      syncText.innerText = '⏳ Mengirim nilai ke Google Spreadsheet...';
+      fetch(GOOGLE_APPS_SCRIPT_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ tanggal: new Date().toLocaleString('id-ID'), nama: name, kelas: kelas, nilai: total })
+      }).then(() => {
+        syncText.innerText = '✅ Nilai berhasil terkirim ke Google Spreadsheet Guru!';
+      }).catch(() => {
+        syncText.innerText = '⚠️ Gagal terhubung ke server, silakan screenshot hasil ini.';
+      });
+    } else {
+      syncText.innerText = 'ℹ️ Screenshot hasil nilai ini atau klik tombol Google Spreadsheet di bawah untuk mengisi rekap.';
+    }
+  }
+
+  // Inisialisasi awal
+  loadGame();
+</script>
+</body>
+</html>
